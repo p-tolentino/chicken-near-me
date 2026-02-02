@@ -99,7 +99,7 @@ export default function Landing({
                     alt="6-piece Original"
                     className="rounded-3xl object-cover mx-auto w-full"
                   />
-                  <div
+                  {/* <div
                     className="absolute top-4 -right-4 sm:top-4 sm:-right-8 lg:top-6 lg:-right-12"
                     onClick={() => router.push(`/menu?category=drinks`)}
                   >
@@ -109,8 +109,8 @@ export default function Landing({
                         {`Check out what's new! →`}
                       </span>
                     </div>
-                  </div>
-                  {/* <div className="absolute top-4 -right-4 sm:top-4 sm:-right-8 lg:top-6 lg:-right-12">
+                  </div> */}
+                  <div className="absolute top-4 -right-1 sm:top-4 sm:-right-8 lg:top-6 lg:-right-12">
                     <div className="group relative text-xs sm:text-sm lg:text-base shadow-lg px-2 sm:px-3 py-1 sm:py-2 rounded-full text-white font-medium bg-white">
                       <div className="absolute inset-[1px] bg-primary rounded-full group-hover:opacity-10 transition-all"></div>
                       <span className="relative z-10 group-hover:text-gray-400 transition-all">
@@ -119,7 +119,7 @@ export default function Landing({
                           className="group-hover:text-green-600/90 group-hover:text-shadow-lg group-hover:text-shadow-green-300 group-hover:underline hover:cursor-pointer transition-all"
                           onClick={() =>
                             router.push(
-                              `https://food.grab.com/ph/en/restaurant/chicken-near-me-alabang-delivery/2-C7AYAEAALYTZJ6?`
+                              `https://food.grab.com/ph/en/restaurant/chicken-near-me-alabang-delivery/2-C7AYAEAALYTZJ6?`,
                             )
                           }
                         >
@@ -130,7 +130,7 @@ export default function Landing({
                           className="group-hover:text-pink-500 group-hover:text-shadow-lg group-hover:text-shadow-pink-300 group-hover:underline hover:cursor-pointer transition-all"
                           onClick={() =>
                             router.push(
-                              `https://www.foodpanda.ph/restaurant/gjq9/chicken-near-me-alabang`
+                              `https://www.foodpanda.ph/restaurant/gjq9/chicken-near-me-alabang`,
                             )
                           }
                         >
@@ -139,7 +139,7 @@ export default function Landing({
                         !
                       </span>
                     </div>
-                  </div> */}
+                  </div>
                 </MotionWrapper>
               </div>
             </div>
@@ -196,7 +196,7 @@ export default function Landing({
                             <CarouselItem
                               key={index}
                               className={`w-full min-h-full ${
-                                testimonials.length > 1 && `lg:basis-1/2`
+                                testimonials.length > 1 && `sm-md:basis-1/2`
                               } pl-2 md:pl-4`}
                             >
                               <MotionWrapper key={index} delay={index * 0.1}>
@@ -269,7 +269,7 @@ export default function Landing({
                                 </Card>
                               </MotionWrapper>{" "}
                             </CarouselItem>
-                          )
+                          ),
                       )}
                     </CarouselContent>
                     <CarouselPrevious

@@ -97,7 +97,7 @@ const categories = [
         type: "coffee",
         name: "Iced Coffee",
         price: 89,
-        newArrival: true,
+        comingSoon: true,
         src: "/drinks/coffee.png",
       },
     ],

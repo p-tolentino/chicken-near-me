@@ -63,7 +63,6 @@ const contactInfo = [
   {
     icon: MapPin,
     text: data.contact.address,
-    isAddress: true,
     href: `https://maps.app.goo.gl/KTHzbW9gNNg2xzNF8`,
   },
 ];
@@ -169,25 +168,25 @@ export default function Footer() {
               </ul>
             </div> */}
 
-            <div className="text-center sm:text-left md:col-span-2">
-              <p className="text-lg font-medium">Contact Us</p>
+            <div className="md:col-span-2">
+              <p className="text-lg font-medium text-center sm:text-start">
+                Contact Us
+              </p>
               <ul className="mt-8 space-y-4 text-sm">
-                {contactInfo.map(({ icon: Icon, text, isAddress, href }) => (
-                  <li key={text}>
+                {contactInfo.map(({ icon: Icon, text, href }) => (
+                  <li
+                    key={text}
+                    className="flex justify-center sm:justify-start"
+                  >
                     <Link
-                      className="flex items-center justify-center gap-1.5 sm:justify-start hover:text-secondary-foreground"
+                      className="flex items-center justify-center gap-1.5 sm:justify-start text-center sm:text-start hover:text-secondary-foreground"
                       href={href}
                     >
                       <Icon className="text-primary size-5 shrink-0" />
-                      {isAddress ? (
-                        <address className="text-secondary-foreground/70 -mt-0.5 flex-1 not-italic transition hover:text-secondary-foreground">
-                          {text}
-                        </address>
-                      ) : (
-                        <span className="text-secondary-foreground/70 flex-1 transition hover:text-secondary-foreground">
-                          {text}
-                        </span>
-                      )}
+
+                      <span className="text-secondary-foreground/70 flex-1 transition-all hover:text-secondary-foreground">
+                        {text}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -203,7 +202,7 @@ export default function Footer() {
             </p>
 
             <p className="text-secondary-foreground/70 mt-4 text-sm transition sm:order-first sm:mt-0">
-              &copy; 2025 {data.company.name}
+              &copy; {new Date().getFullYear()} {data.company.name}
             </p>
           </div>
         </div>
