@@ -15,26 +15,26 @@ const categories = [
       {
         type: "chicken",
         name: "Solo Meal",
-        price: 119,
+        price: 129,
         src: "/chicken/solo.png",
       },
       {
         type: "chicken",
         name: "Solo Combo Meal",
-        price: 199,
+        price: 209,
         src: "/chicken/solo-combo.png",
       },
       {
         type: "chicken",
         name: "Jumbo Meal",
-        price: 209,
+        price: 319,
         src: "/chicken/jumbo.png",
       },
 
       {
         type: "chicken",
         name: "Jumbo Combo Meal",
-        price: 289,
+        price: 399,
         src: "/chicken/jumbo-combo.png",
       },
     ],
@@ -46,13 +46,13 @@ const categories = [
       {
         type: "chicken",
         name: "6pcs. (1 Flavor)",
-        price: 279,
+        price: 319,
         src: "/chicken/6.png",
       },
       {
         type: "chicken",
         name: "12pcs. (2 Flavors)",
-        price: 549,
+        price: 599,
         src: "/chicken/12.jpg",
       },
     ],
@@ -65,7 +65,7 @@ const categories = [
       {
         type: "sauce",
         name: "Extra Sauce",
-        price: 25,
+        price: 30,
         src: "/addons/sauce.jpg",
       },
       { type: "sides", name: "Extra Rice", price: 25, src: "/addons/rice.jpg" },
@@ -78,7 +78,7 @@ const categories = [
       {
         type: "sodaCan",
         name: "Soda in Can",
-        price: 50,
+        price: 60,
         src: "/drinks/soda.jpg",
       },
       {
@@ -93,13 +93,13 @@ const categories = [
         price: 80,
         src: "/drinks/flavored.png",
       },
-      {
-        type: "coffee",
-        name: "Iced Coffee",
-        price: 89,
-        comingSoon: true,
-        src: "/drinks/coffee.png",
-      },
+      // {
+      //   type: "coffee",
+      //   name: "Iced Coffee",
+      //   price: 89,
+      //   comingSoon: true,
+      //   src: "/drinks/coffee.png",
+      // },
     ],
   },
 ];
