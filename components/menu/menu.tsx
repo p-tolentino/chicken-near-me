@@ -27,14 +27,14 @@ const categories = [
       {
         type: "chicken",
         name: "Jumbo Meal",
-        price: 319,
+        price: 229,
         src: "/chicken/jumbo.png",
       },
 
       {
         type: "chicken",
         name: "Jumbo Combo Meal",
-        price: 399,
+        price: 309,
         src: "/chicken/jumbo-combo.png",
       },
     ],
