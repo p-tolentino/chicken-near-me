@@ -3,120 +3,359 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+/* ============================================================
+   THEME — expose brand tokens as Tailwind utilities
+   ============================================================ */
+@theme {
+  /* Fonts */
+  --font-heading: "Bebas Neue", sans-serif;
+  --font-body: "Outfit", sans-serif;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand colors */
+  --color-crimson: #ff2e3b;
+  --color-crimson-hover: #e02330;
+  --color-gold: #f2ac07;
+  --color-gold-hover: #d99900;
+  --color-gold-light: #fff8e6;
+  --color-dark-text: #2a1810;
+  --color-body-text: #4a372d;
+  --color-white: #ffffff;
+  --color-warm-cream: #faf5ed;
+  --color-light-bg: #f4ece1;
+  --color-border-color: #ebdcd0;
+
+  /* Header height */
+  --spacing-header: 80px;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* shadcn semantic aliases — point to brand tokens */
+  --color-background: var(--warm-cream);
+  --color-foreground: var(--dark-text);
+  --color-card: var(--white);
+  --color-card-foreground: var(--dark-text);
+  --color-popover: var(--white);
+  --color-popover-foreground: var(--dark-text);
+  --color-primary: var(--crimson);
+  --color-primary-foreground: var(--white);
+  --color-secondary: var(--gold);
+  --color-secondary-foreground: var(--dark-text);
+  --color-muted: var(--light-bg);
+  --color-muted-foreground: var(--body-text);
+  --color-accent: var(--gold-light);
+  --color-accent-foreground: var(--dark-text);
+  --color-destructive: #ba1a1a;
+  --color-destructive-foreground: var(--white);
+  --color-border: var(--border-color);
+  --color-input: var(--border-color);
+  --color-ring: var(--crimson);
+
+  /* Charts */
+  --color-chart-1: var(--crimson);
+  --color-chart-2: var(--gold);
+  --color-chart-3: var(--dark-text);
+  --color-chart-4: var(--gold-hover);
+  --color-chart-5: var(--body-text);
+
+  /* Sidebar */
+  --color-sidebar: var(--white);
+  --color-sidebar-foreground: var(--dark-text);
+  --color-sidebar-primary: var(--crimson);
+  --color-sidebar-primary-foreground: var(--white);
+  --color-sidebar-accent: var(--light-bg);
+  --color-sidebar-accent-foreground: var(--dark-text);
+  --color-sidebar-border: var(--border-color);
+  --color-sidebar-ring: var(--crimson);
 }
 
+/* ============================================================
+   ROOT — source of truth for raw brand tokens
+   ============================================================ */
 :root {
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.637 0.237 25.331);
-  --primary-foreground: oklch(0.971 0.013 17.38);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.637 0.237 25.331);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.637 0.237 25.331);
-  --sidebar-primary-foreground: oklch(0.971 0.013 17.38);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.637 0.237 25.331);
+  --crimson: #ff2e3b;
+  --crimson-hover: #e02330;
+  --gold: #f2ac07;
+  --gold-hover: #d99900;
+  --gold-light: #fff8e6;
+  --dark-text: #2a1810;
+  --body-text: #4a372d;
+  --white: #ffffff;
+  --warm-cream: #faf5ed;
+  --light-bg: #f4ece1;
+  --border-color: #ebdcd0;
+  --font-heading: "Bebas Neue", sans-serif;
+  --font-body: "Outfit", sans-serif;
+  --header-height: 80px;
+
+  /* shadcn base radius */
+  --radius: 0.5rem;
 }
 
+/* ============================================================
+   DARK MODE
+   ============================================================ */
 .dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.637 0.237 25.331);
-  --primary-foreground: oklch(0.971 0.013 17.38);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.637 0.237 25.331);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.637 0.237 25.331);
-  --sidebar-primary-foreground: oklch(0.971 0.013 17.38);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.637 0.237 25.331);
+  --background: #2a1810;
+  --foreground: #faf5ed;
+  --card: #3a2620;
+  --card-foreground: #faf5ed;
+  --popover: #3a2620;
+  --popover-foreground: #faf5ed;
+  --primary: #ff2e3b;
+  --primary-foreground: #ffffff;
+  --secondary: #f2ac07;
+  --secondary-foreground: #2a1810;
+  --muted: #3a2620;
+  --muted-foreground: #c9b8ab;
+  --accent: #4a342c;
+  --accent-foreground: #faf5ed;
+  --destructive: #ffb4ab;
+  --destructive-foreground: #690005;
+  --border: rgba(250, 245, 237, 0.12);
+  --input: rgba(250, 245, 237, 0.15);
+  --ring: #ff2e3b;
+  --sidebar: #3a2620;
+  --sidebar-foreground: #faf5ed;
+  --sidebar-primary: #ff2e3b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #4a342c;
+  --sidebar-accent-foreground: #faf5ed;
+  --sidebar-border: rgba(250, 245, 237, 0.12);
+  --sidebar-ring: #ff2e3b;
 }
 
+/* ============================================================
+   BASE
+   ============================================================ */
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    border-color: var(--border-color);
   }
+
+  html {
+    background-color: #faf5ed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    background-color: #faf5ed;
+    color: #4a372d;
+    font-family: "Outfit", sans-serif;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Bebas Neue", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    font-weight: 400;
+    color: #2a1810;
+  }
+
+  .tabular-nums,
+  [data-price],
+  [data-quantity] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .h-header {
+    height: var(--header-height);
+  }
+  .pt-header {
+    padding-top: var(--header-height);
+  }
+  .top-header {
+    top: var(--header-height);
+  }
+  .mt-header {
+    margin-top: var(--header-height);
+  }
+
+  .shadow-warm-sm {
+    box-shadow:
+      0 1px 2px rgba(42, 24, 16, 0.05),
+      0 2px 8px -2px rgba(42, 24, 16, 0.06);
+  }
+  .shadow-warm-md {
+    box-shadow:
+      0 4px 12px -2px rgba(42, 24, 16, 0.08),
+      0 2px 6px -1px rgba(42, 24, 16, 0.05);
+  }
+  .shadow-warm-lg {
+    box-shadow:
+      0 12px 28px -6px rgba(42, 24, 16, 0.14),
+      0 4px 10px -2px rgba(42, 24, 16, 0.06);
+  }
+}
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-full px-5 py-3 text-sm font-semibold
+           transition-colors duration-150
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-offset-2;
+    background-color: var(--crimson);
+    color: var(--white);
+    --tw-ring-color: var(--crimson);
+  }
+  .btn-primary:hover {
+    background-color: var(--crimson-hover);
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-full px-5 py-3 text-sm font-semibold
+           transition-colors duration-150
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-offset-2;
+    background-color: var(--gold);
+    color: var(--dark-text);
+    --tw-ring-color: var(--gold);
+  }
+  .btn-gold:hover {
+    background-color: var(--gold-hover);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-full border-2 bg-transparent px-5 py-3
+           text-sm font-semibold transition-colors duration-150
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-offset-2;
+    border-color: var(--dark-text);
+    color: var(--dark-text);
+    --tw-ring-color: var(--crimson);
+  }
+  .btn-secondary:hover {
+    background-color: var(--dark-text);
+    color: var(--white);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-full bg-transparent px-3 py-2
+           text-sm font-semibold transition-colors duration-150;
+    color: var(--crimson);
+  }
+  .btn-ghost:hover {
+    background-color: rgba(255, 46, 59, 0.1);
+  }
+
+  .chip {
+    @apply inline-flex items-center justify-center gap-1.5
+           rounded-full border px-4 py-2 text-sm font-medium
+           transition-colors duration-150 cursor-pointer;
+    background-color: var(--white);
+    border-color: var(--border-color);
+    color: var(--dark-text);
+  }
+  .chip:hover {
+    border-color: var(--crimson);
+    color: var(--crimson);
+  }
+  .chip[data-selected="true"],
+  .chip.active {
+    background-color: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--white);
+  }
+
+  .card {
+    @apply rounded-2xl border;
+    background-color: var(--white);
+    border-color: var(--border-color);
+    box-shadow:
+      0 1px 2px rgba(42, 24, 16, 0.05),
+      0 2px 8px -2px rgba(42, 24, 16, 0.06);
+  }
+
+  .card-product {
+    @apply rounded-2xl overflow-hidden transition-all duration-200;
+    background-color: var(--white);
+    box-shadow:
+      0 1px 2px rgba(42, 24, 16, 0.05),
+      0 2px 8px -2px rgba(42, 24, 16, 0.06);
+  }
+  .card-product:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 4px 12px -2px rgba(42, 24, 16, 0.08),
+      0 2px 6px -1px rgba(42, 24, 16, 0.05);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full
+           px-2.5 py-1 text-xs font-semibold;
+  }
+  .badge-gold {
+    background-color: var(--gold-light);
+    color: var(--dark-text);
+  }
+  .badge-crimson {
+    background-color: var(--crimson);
+    color: var(--white);
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border px-4 py-3 text-base
+           transition-colors duration-150 focus:outline-none;
+    background-color: var(--white);
+    border-color: var(--border-color);
+    color: var(--dark-text);
+  }
+  .input-field::placeholder {
+    color: rgba(74, 55, 45, 0.6);
+  }
+  .input-field:focus {
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 3px rgba(255, 46, 59, 0.15);
+  }
+
+  .quantity-stepper {
+    @apply inline-flex items-center gap-1 rounded-full p-1;
+    background-color: var(--light-bg);
+  }
+  .quantity-stepper button {
+    @apply flex h-8 w-8 items-center justify-center rounded-full
+           transition-colors disabled:opacity-40;
+    color: var(--dark-text);
+  }
+  .quantity-stepper button:hover {
+    background-color: var(--white);
+  }
+  .quantity-stepper .quantity-value {
+    @apply min-w-[2ch] text-center text-sm font-bold;
+    color: var(--dark-text);
+    font-variant-numeric: tabular-nums;
   }
 }

@@ -133,7 +133,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`w-full mt-4 px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex items-center justify-between lg:justify-start duration-300 ease-in-out ${
+      className={`w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex items-center justify-between lg:justify-start duration-300 ease-in-out ${
         isScrolled
           ? "bg-gradient-to-b from-white/100 via-white/70 to-transparent backdrop-blur-md shadow-lg"
           : "bg-transparent"
@@ -169,7 +169,7 @@ export default function Navbar() {
                       <NavigationMenuItem key={route.href}>
                         <NavigationMenuTrigger
                           disabled={route.disabled}
-                          className={`flex items-center gap-2 bg-transparent hover:bg-transparent`}
+                          className="flex items-center gap-2 bg-transparent hover:bg-transparent font-body font-medium normal-case"
                         >
                           <route.icon size={18} /> {route.name}
                         </NavigationMenuTrigger>
@@ -295,7 +295,7 @@ export default function Navbar() {
                   {route.subroutes ? (
                     <Accordion type="single" collapsible className="px-4">
                       <AccordionItem value="item-1">
-                        <AccordionTrigger className="flex flex-row justify-between">
+                        <AccordionTrigger className="flex flex-row justify-between font-body font-medium normal-case">
                           <span className="flex flex-row items-center gap-3">
                             <span>
                               <route.icon size={20} className="w-4 h-4 " />

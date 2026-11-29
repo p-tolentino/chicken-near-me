@@ -27,9 +27,9 @@ import {
 
 import { useRouter } from "next/navigation";
 import { Tables } from "@/database.types";
-import { FeedbackModal } from "./feedback-modal";
 import { OrderModal } from "../order-modal";
 import { MotionWrapper } from "../motion-wrapper";
+import { FeedbackModal } from "@/components/landing/feedback-modal";
 
 const features = [
   {
@@ -65,13 +65,14 @@ export default function Landing({
 
   return (
     <div className="flex flex-col min-h-fit max-h-screen">
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 flex-grow">
+      <main className="container mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 grow">
         <section className="mb-16 sm:mb-20 lg:mb-24">
           <div className="flex flex-col lg:flex-row justify-between items-center gap-8 lg:gap-12">
             <div className="w-full lg:w-1/2 text-center lg:text-left">
               <MotionWrapper>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
-                  No bones. All flavor.
+                <h2 className="text-8xl font-bold mb-4 leading-none">
+                  No bones. <br />
+                  <span className="text-primary">All flavor.</span>
                 </h2>
               </MotionWrapper>
               <MotionWrapper delay={0.2}>
@@ -112,7 +113,7 @@ export default function Landing({
                   </div> */}
                   <div className="absolute top-4 -right-1 sm:top-4 sm:-right-8 lg:top-6 lg:-right-12">
                     <div className="group relative text-xs sm:text-sm lg:text-base shadow-lg px-2 sm:px-3 py-1 sm:py-2 rounded-full text-white font-medium bg-white">
-                      <div className="absolute inset-[1px] bg-primary rounded-full group-hover:opacity-10 transition-all"></div>
+                      <div className="absolute inset-px bg-primary rounded-full group-hover:opacity-10 transition-all"></div>
                       <span className="relative z-10 group-hover:text-gray-400 transition-all">
                         Also on{" "}
                         <span
@@ -203,7 +204,7 @@ export default function Landing({
                                 <Card>
                                   <CardContent className="p-4 sm:p-6">
                                     <div className="flex items-center mb-4">
-                                      <UserCircle className="w-10 h-10 sm:w-12 sm:h-12 mr-3 sm:mr-4 object-cover text-neutral-500 flex-shrink-0" />
+                                      <UserCircle className="w-10 h-10 sm:w-12 sm:h-12 mr-3 sm:mr-4 object-cover text-neutral-500 shrink-0" />
                                       <div className="min-w-0 flex-1">
                                         <h4
                                           className={`text-sm sm:text-base truncate ${
@@ -214,7 +215,7 @@ export default function Landing({
                                         >
                                           {testimonial.name || `Anonymous User`}
                                         </h4>
-                                        <div className="flex text-[#f2ac07] items-center gap-1 sm:gap-2">
+                                        <div className="flex text-gold items-center gap-1 sm:gap-2">
                                           <span className="flex">
                                             {[...Array(5)].map((_, i) => {
                                               const starValue = i + 1; // star position (1 to 5)
